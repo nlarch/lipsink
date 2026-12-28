@@ -64,7 +64,9 @@ On a MacBook Air M2 with a 60 Hz screen, reading frame numbers off the composite
 
 Cost: about 27% of one core more for the extension (720p60), about 8% for the Mac app itself.
 
-Run them yourself: `npm test`, `test/mac.sh`.
+Real sites tried: YouTube (watch page, theater, full screen, next video, Shorts), Twitch and Arte. Also checked in Brave.
+
+Run them yourself: `npm test`, `test/mac.sh`, `node test/youtube.mjs`, `node test/sites.mjs`.
 
 ## Limits
 
@@ -76,7 +78,7 @@ Run them yourself: `npm test`, `test/mac.sh`.
 - Automatic measuring needs built-in speakers and a built-in microphone. Otherwise, set the delay by ear.
 - Audio tools such as eqMac add their own delay. Quit them while measuring.
 - In the Mac app the whole window is delayed, its controls included.
-- Not tested: Windows, 120 Hz screens, VLC, IINA.
+- Not tested: YouTube ads, Vimeo, Dailymotion, Plex, Jellyfin, Windows, 120 Hz screens, VLC, IINA.
 
 ## Privacy
 
