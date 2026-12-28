@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>LipSink</title><link rel="stylesheet" href="style.css">
+<body class="player">
+<main id="empty"><h1 data-i18n="pTitle"></h1><p data-i18n="pDrop"></p><p><button id="pick" class="main" data-i18n="pPick"></button></p><p class="mut" data-i18n="pLocal"></p></main>
+<div id="stage" hidden><video id="v" playsinline></video><div id="subs"></div>
+<div id="bar"><button id="play" aria-label="Play / pause">&#9654;</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="time"></span><input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button id="fs" data-i18n="pFull"></button></div></div>
+<p id="note" class="err" aria-live="polite"></p>
+<input id="input" type="file" accept="video/*,.mkv,.srt,.vtt" multiple hidden>
+<script src="i18n.js"></script><script src="shared.js"></script><script src="content.js"></script><script src="player.js"></script></body></html>

@@ -1,0 +1,175 @@
+{
+ "description": {
+  "message": "Delays the picture to match the sound of your Bluetooth speaker or headphones. Measures the lag and switches on by itself."
+ },
+ "cmdToggle": {
+  "message": "Turn LipSink on / off"
+ },
+ "cmdPlus": {
+  "message": "Delay the picture 10 ms more"
+ },
+ "cmdMinus": {
+  "message": "Delay the picture 10 ms less"
+ },
+ "toastOn": {
+  "message": "Picture delayed by $P1$ ms",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "toastOff": {
+  "message": "LipSink off"
+ },
+ "output": {
+  "message": "Audio output"
+ },
+ "unknown": {
+  "message": "Unknown"
+ },
+ "auto": {
+  "message": "Auto"
+ },
+ "always": {
+  "message": "Always"
+ },
+ "off": {
+  "message": "Off"
+ },
+ "range": {
+  "message": "Picture delay in milliseconds"
+ },
+ "soundEarly": {
+  "message": "Sound is early"
+ },
+ "soundLate": {
+  "message": "Sound is late"
+ },
+ "measure": {
+  "message": "Measure with the microphone"
+ },
+ "openFile": {
+  "message": "Play a video file"
+ },
+ "stOn": {
+  "message": "The picture waits $P1$ ms.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "stOff": {
+  "message": "LipSink is off."
+ },
+ "stUnknown": {
+  "message": "Click “Measure” and allow the microphone, so LipSink can recognise your speaker."
+ },
+ "stNone": {
+  "message": "No delay set for this output."
+ },
+ "stProtected": {
+  "message": "This video is copy-protected, so LipSink leaves it alone."
+ },
+ "siteOn": {
+  "message": "Turn on for $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "siteOff": {
+  "message": "Remove from $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "mTitle": {
+  "message": "Measure the sound delay"
+ },
+ "mIntro": {
+  "message": "Your computer plays 8 short beeps on its own speakers, then 8 on your Bluetooth device. Its microphone compares the two and sets the delay. It takes 25 seconds."
+ },
+ "mTips": {
+  "message": "Use a normal volume and keep quiet. With headphones, hold an ear cup against the microphone. The microphone is only used during the measurement; nothing is recorded or sent."
+ },
+ "mGo": {
+  "message": "Start measuring"
+ },
+ "mAllow": {
+  "message": "Allow the microphone if the browser asks."
+ },
+ "mStep1": {
+  "message": "1/2: built-in speakers..."
+ },
+ "mStep2": {
+  "message": "2/2: $P1$...",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "eNoRef": {
+  "message": "I can't find the built-in speakers, which serve as the reference. Set the delay by hand in the extension's menu."
+ },
+ "eIsRef": {
+  "message": "Sound is playing on the built-in speakers. Pick your Bluetooth device in the system sound settings, then try again."
+ },
+ "eEq": {
+  "message": "eqMac is routing the sound and can add its own delay. Quit it, then try again."
+ },
+ "eQuietRef": {
+  "message": "I can't hear the built-in speakers. Turn them up and try again."
+ },
+ "eQuietDev": {
+  "message": "I can't hear your Bluetooth device well enough. Turn it up and try again."
+ },
+ "eMic": {
+  "message": "Microphone blocked. Allow it for this browser (System Settings > Privacy & Security > Microphone), then try again."
+ },
+ "mTiny": {
+  "message": "Measured gap: $P1$ ms. Nobody can see that, nothing to fix.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "mDone": {
+  "message": "Done. $P1$ plays $P2$ ms late, and the picture will now wait for it. You can close this tab.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "pTitle": {
+  "message": "Play a video file"
+ },
+ "pDrop": {
+  "message": "Drop a video here, with its .srt or .vtt subtitles if you have them."
+ },
+ "pPick": {
+  "message": "Choose a file"
+ },
+ "pLocal": {
+  "message": "The file stays on your computer."
+ },
+ "pBad": {
+  "message": "The browser can't read this file. Open it in mpv with the LipSink script instead."
+ },
+ "pMute": {
+  "message": "The browser can't decode this file's sound (often AC-3 or DTS). Open it in mpv with the LipSink script instead."
+ },
+ "pFull": {
+  "message": "Full screen"
+ }
+}

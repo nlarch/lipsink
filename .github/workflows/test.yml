@@ -1,0 +1,39 @@
+name: test
+on: { push: { branches: [main], tags: ["v*"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx playwright install --with-deps chromium && sudo apt-get install -y ffmpeg mpv xvfb
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" node test/behaviour.mjs
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" node test/timing.mjs
+      - name: mpv script
+        run: mkdir -p t/bin && printf '#!/bin/sh\necho test-speaker\n' > t/bin/pactl && chmod +x t/bin/pactl && PATH="$PWD/t/bin:$PATH" test/mpv.sh
+      - run: npm run zip
+      - uses: actions/upload-artifact@v4
+        with: { name: extension, path: dist/lipsink-extension.zip }
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ARCHS="arm64 x86_64" mac/build.sh
+      - run: dist/LipSink.app/Contents/MacOS/LipSink --selftest
+      - run: cd dist && ditto -c -k --keepParent LipSink.app LipSink-mac.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: dist/LipSink-mac.zip }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [extension, mac]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: cd mpv && zip -qr ../dist/lipsink-mpv.zip lipsink
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "LipSink $GITHUB_REF_NAME" --notes "Beta. Extension, mpv script and Mac app. See the README for installation and limits."
+        env: { GH_TOKEN: "${{ github.token }}" }

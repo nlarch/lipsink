@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>LipSink</title><link rel="stylesheet" href="style.css">
+<body class="popup">
+<div><div class="mut" data-i18n="output"></div><strong id="dev"></strong></div>
+<div class="row seg" role="group" aria-label="Mode"><button data-m="auto" data-i18n="auto"></button><button data-m="on" data-i18n="always"></button><button data-m="off" data-i18n="off"></button></div>
+<div><div class="big" id="val"></div><input id="range" type="range" min="0" max="800" step="5" data-label="range"></div>
+<div class="row"><button id="minus"><span data-i18n="soundEarly"></span><br>-10 ms</button><button id="plus"><span data-i18n="soundLate"></span><br>+10 ms</button></div>
+<div id="state" class="mut" aria-live="polite"></div>
+<button id="measure" class="main" data-i18n="measure"></button>
+<button id="site" hidden></button>
+<button id="file" data-i18n="openFile"></button>
+<script src="i18n.js"></script><script src="shared.js"></script><script src="popup.js"></script></body></html>

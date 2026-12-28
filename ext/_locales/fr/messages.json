@@ -1,0 +1,175 @@
+{
+ "description": {
+  "message": "Retarde l'image pour la caler sur le son de ton enceinte ou casque Bluetooth. Mesure le retard et s'active tout seul."
+ },
+ "cmdToggle": {
+  "message": "Activer / couper LipSink"
+ },
+ "cmdPlus": {
+  "message": "Retarder l'image de 10 ms de plus"
+ },
+ "cmdMinus": {
+  "message": "Retarder l'image de 10 ms de moins"
+ },
+ "toastOn": {
+  "message": "Image retardée de $P1$ ms",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "toastOff": {
+  "message": "LipSink coupé"
+ },
+ "output": {
+  "message": "Sortie audio"
+ },
+ "unknown": {
+  "message": "Inconnue"
+ },
+ "auto": {
+  "message": "Auto"
+ },
+ "always": {
+  "message": "Toujours"
+ },
+ "off": {
+  "message": "Coupé"
+ },
+ "range": {
+  "message": "Retard de l'image en millisecondes"
+ },
+ "soundEarly": {
+  "message": "Son en avance"
+ },
+ "soundLate": {
+  "message": "Son en retard"
+ },
+ "measure": {
+  "message": "Mesurer avec le micro"
+ },
+ "openFile": {
+  "message": "Lire un fichier vidéo"
+ },
+ "stOn": {
+  "message": "L'image attend $P1$ ms.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "stOff": {
+  "message": "LipSink est coupé."
+ },
+ "stUnknown": {
+  "message": "Clique sur « Mesurer » et autorise le micro : LipSink reconnaîtra ton enceinte."
+ },
+ "stNone": {
+  "message": "Aucun retard réglé pour cette sortie."
+ },
+ "stProtected": {
+  "message": "Cette vidéo est protégée contre la copie : LipSink n'y touche pas."
+ },
+ "siteOn": {
+  "message": "Activer sur $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "siteOff": {
+  "message": "Retirer de $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "mTitle": {
+  "message": "Mesurer le retard du son"
+ },
+ "mIntro": {
+  "message": "L'ordinateur joue 8 petits sons sur ses haut-parleurs, puis 8 sur ton appareil Bluetooth. Son micro compare les deux et règle le retard. Durée : 25 secondes."
+ },
+ "mTips": {
+  "message": "Mets un volume normal et ne fais pas de bruit. Avec un casque, colle un écouteur au micro. Le micro ne sert que pendant la mesure, et rien n'est enregistré ni envoyé."
+ },
+ "mGo": {
+  "message": "Lancer la mesure"
+ },
+ "mAllow": {
+  "message": "Autorise le micro si le navigateur le demande."
+ },
+ "mStep1": {
+  "message": "1/2 : haut-parleurs de l'ordinateur..."
+ },
+ "mStep2": {
+  "message": "2/2 : $P1$...",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "eNoRef": {
+  "message": "Je ne trouve pas les haut-parleurs intégrés, qui servent de référence. Règle le retard à la main dans le menu de l'extension."
+ },
+ "eIsRef": {
+  "message": "Le son sort sur les haut-parleurs intégrés. Choisis ton appareil Bluetooth dans les réglages de son du système, puis relance."
+ },
+ "eEq": {
+  "message": "eqMac gère le son et peut ajouter son propre retard. Quitte-le, puis relance."
+ },
+ "eQuietRef": {
+  "message": "Je n'entends pas les haut-parleurs intégrés. Monte leur volume et relance."
+ },
+ "eQuietDev": {
+  "message": "Je n'entends pas assez bien l'appareil Bluetooth. Monte son volume et relance."
+ },
+ "eMic": {
+  "message": "Micro refusé. Autorise-le pour ce navigateur (Réglages Système > Confidentialité et sécurité > Micro), puis relance."
+ },
+ "mTiny": {
+  "message": "Écart mesuré : $P1$ ms. C'est invisible, rien à corriger.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "mDone": {
+  "message": "C'est réglé : $P1$ a $P2$ ms de retard, et l'image l'attendra. Tu peux fermer cet onglet.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "pTitle": {
+  "message": "Lire un fichier vidéo"
+ },
+ "pDrop": {
+  "message": "Dépose une vidéo ici, avec ses sous-titres .srt ou .vtt si tu en as."
+ },
+ "pPick": {
+  "message": "Choisir un fichier"
+ },
+ "pLocal": {
+  "message": "Le fichier reste sur ton ordinateur."
+ },
+ "pBad": {
+  "message": "Le navigateur ne sait pas lire ce fichier. Ouvre-le plutôt dans mpv avec le script LipSink."
+ },
+ "pMute": {
+  "message": "Le navigateur ne sait pas décoder le son de ce fichier (souvent AC-3 ou DTS). Ouvre-le plutôt dans mpv avec le script LipSink."
+ },
+ "pFull": {
+  "message": "Plein écran"
+ }
+}

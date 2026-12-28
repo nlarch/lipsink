@@ -1,0 +1,12 @@
+{
+  "name": "lipsink",
+  "private": true,
+  "version": "0.9.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/behaviour.mjs && node test/timing.mjs",
+    "zip": "mkdir -p dist && rm -f dist/lipsink-extension.zip && cd ext && zip -qr ../dist/lipsink-extension.zip . -x '.*'"
+  },
+  "devDependencies": { "playwright": "1.66.1" }
+}
