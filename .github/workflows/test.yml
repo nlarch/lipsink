@@ -17,7 +17,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: extension, path: dist/lipsink-extension.zip }
   mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # the arm64 pool often has no free machine; both architectures are built anyway
     steps:
       - uses: actions/checkout@v4
       - run: ARCHS="arm64 x86_64" mac/build.sh
