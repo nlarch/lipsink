@@ -9,7 +9,12 @@ import ScreenCaptureKit
     for lag in [0.0, 0.23, 0.61] {
       let rate = 48000.0; var g = SystemRandomNumberGenerator(), x = (0..<Int(12 * rate)).map { _ in Float.random(in: -0.05...0.05, using: &g) }
       let flashes = (1...8).map { 100.4 + Double($0) }
-      for f in flashes { for (gain, late) in [(Float(0.1), 0.0), (0.07, 0.011)] { let at = Int((f - 100 + lag + late) * rate); for i in 0..<Int(0.06 * rate) { let t = Double(i) / rate; x[at + i] += gain * Float(sin(2 * .pi * (1500 * t + 37500 * t * t)) * pow(sin(.pi * t / 0.06), 2)) } } }
+      for f in flashes {
+        for (gain, late) in [(Float(0.1), 0.0), (Float(0.07), 0.011)] {   // the beep, then its echo
+          let at = Int((f - 100 + lag + late) * rate)
+          for i in 0..<Int(0.06 * rate) { x[at + i] += gain * Lag.beep(Double(i) / rate) }
+        }
+      }
       let got = Lag.find(flashes: flashes, samples: x, rate: rate, start: 100); check("finds \(Int(lag * 1000)) ms with noise and echo", got.map { abs($0 - lag) < 0.002 } ?? false, "\(got ?? -1)")
     }
     check("silence is refused", Lag.find(flashes: [101, 102, 103, 104, 105], samples: (0..<480000).map { _ in Float.random(in: -0.05...0.05) }, rate: 48000, start: 100) == nil)

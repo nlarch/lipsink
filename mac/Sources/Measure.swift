@@ -6,9 +6,15 @@ import ScreenCaptureKit
 /// Pure part: given flash times and a recording, how late are the beeps? (seconds)
 enum Lag {
   static let sweep = 0.06
+  /// The test sound: 1.5 to 6 kHz in 60 ms.
+  static func beep(_ t: Double) -> Float {
+    let turns: Double = 1500 * t + 37500 * t * t
+    let wave: Double = sin(2 * Double.pi * turns), fade: Double = sin(Double.pi * t / sweep)
+    return Float(wave * fade * fade)
+  }
   static func find(flashes: [Double], samples x: [Float], rate: Double, start: Double) -> Double? {
     let n = Int(sweep * rate)
-    let tpl: [Float] = (0..<n).map { i in let t = Double(i) / rate; return Float(sin(2 * .pi * (1500 * t + 37500 * t * t)) * pow(sin(.pi * t / sweep), 2)) }
+    let tpl: [Float] = (0..<n).map { beep(Double($0) / rate) }
     var lags: [Double] = []
     for f in flashes {
       let from = Int((f - 0.1 - start) * rate), len = Int(0.95 * rate)
